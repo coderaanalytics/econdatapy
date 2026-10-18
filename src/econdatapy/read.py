@@ -1,5 +1,4 @@
 import json
-import jwt
 import pandas
 import requests
 import warnings
@@ -7,14 +6,14 @@ from datetime import datetime
 from econdatapy import login, settings
 from pytz import timezone
 
-econdata_token = None
+econdata_apikey = None
 
 def dataset(id, **params):
 
 
     # Parameters ----
 
-    global econdata_token
+    global econdata_apikey
     id = id if isinstance(id, (list, tuple)) else [id]
     if "agencyid" in params:
         x = params["agencyid"]
@@ -37,21 +36,14 @@ def dataset(id, **params):
             data_message = json.load(file)
         print("Data set(s) successfully retrieved from local storage.\n")
     else:
-        if econdata_token is None:
-            econdata_token = login.helper(env)
-        else:
-            payload = econdata_token.split(" ")
-            token = jwt.decode(payload[1], options={"verify_signature": False})
-            if(datetime.now() > datetime.fromtimestamp(token["exp"])):
-                econdata_token = login.helper(env)
-        requests.post(env.url + "/signin",
-                      headers = {"authorization": econdata_token})
+        if econdata_apikey is None:
+            econdata_apikey = login.helper()
         query_params = {"agencyids": ",".join(agencyid),
                         "ids": ",".join(id),
                         "versions": ",".join(version)}
         response = requests.get(env.url + "/" + env.path + "/datasets",
                                 params = query_params,
-                                headers = {"authorization": econdata_token})
+                                headers = {"authorization": econdata_apikey})
         if not response.ok:
             raise Exception(response.json())
         data_message = response.json()
@@ -100,7 +92,7 @@ def get_release(env, params, ref):
                 response = requests.get(env.url + "/" + env.path + \
                                         "/datasets/" + ref + "/release",
                                         params = params,
-                                        headers = {"authorization": econdata_token})
+                                        headers = {"authorization": econdata_apikey})
                 if not response.ok:
                     raise Exception(response.json())
                 data_message = response.json()
@@ -120,7 +112,7 @@ def get_data(env, ref, params, **kwargs):
     if "links" not in kwargs:
         response = requests.get(env.url + "/" + env.path + "/datasets/" + ref,
                                 params = params,
-                                headers = {"authorization": econdata_token})
+                                headers = {"authorization": econdata_apikey})
         if response.ok:
             print("Processing data set: " + ref + "\n")
         else:
@@ -136,7 +128,7 @@ def get_data(env, ref, params, **kwargs):
     else:
         response = requests.get(env.url + "/" + kwargs["links"]["next"]["url"],
                                 params = params,
-                                headers = {"authorization": econdata_token})
+                                headers = {"authorization": econdata_apikey})
         if response.ok:
             print("Processing data set: " + ref + "\n")
         else:
