@@ -82,7 +82,8 @@ def get_release(env, params, ref):
         candidate_release = params["release"]
         try:
             release = datetime.strptime(candidate_release,
-                                                 "%Y-%m-%dT%H:%M:%S")
+                                        "%Y-%m-%dT%H:%M:%S") \
+                              .strftime("%Y-%m-%dT%H:%M:%S")
         except:
             if candidate_release == "unreleased":
                 release = None
@@ -91,7 +92,6 @@ def get_release(env, params, ref):
             else:
                 response = requests.get(env.url + "/" + env.path + \
                                         "/datasets/" + ref + "/release",
-                                        params = params,
                                         headers = {"authorization": econdata_apikey})
                 if not response.ok:
                     raise Exception(response.json())
@@ -104,8 +104,8 @@ def get_release(env, params, ref):
                     z = y.astimezone(timezone("Africa/Johannesburg"))
                     release = z.strftime("%Y-%m-%dT%H:%M:%S")
                 else:
-                  Exception("Data set has no historical releases, ",
-                            "try: release = \"unreleased\"")
+                    raise Exception("Data set has no historical releases, "
+                                    "try: release = \"unreleased\"")
     return release
 
 def get_data(env, ref, params, **kwargs):
