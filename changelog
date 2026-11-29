@@ -1,0 +1,23 @@
+2026-11-29  Byron Botha  <byron@codera.co.za>
+
+	- version 0.2.0
+	- README now documents installing from GitHub (pip install "git+https://github.com/coderaanalytics/econdatapy.git@0.2.0") and API key login
+
+2026-10-18  Byron Botha  <byron@codera.co.za>
+
+	- authentication now uses an API key, entered in the prompt or set in the ECONDATA_APIKEY environment variable; the API token from the Account page and service account login (ECONDATA_CREDENTIALS) are no longer supported and an error is raised if only ECONDATA_CREDENTIALS is set
+	- the API key prompt falls back to the terminal when the tkinter dialogue fails, e.g. in headless environments
+	- removed the pyjwt dependency and declared pytz, which was imported but not listed as a dependency
+	- fixed read.dataset silently ignoring the error when a data set has no historical releases; it is now raised
+	- fixed read.dataset sending its parameters as the query string of the release lookup
+	- fixed read.dataset sending release datetimes in a non-ISO format; they are now sent as "%Y-%m-%dT%H:%M:%S"
+
+2024-08-20  Byron Botha  <byron@codera.co.za>
+
+	- replaced session login with API token authentication
+
+2024-05-05  Byron Botha  <byron@codera.co.za>
+
+	- version 0.1.0, published to https://test.pypi.org
+	- read.dataset returns data sets as a dict of pandas data frames keyed by series key, with data set and series metadata
+	- release argument accepts a datetime string, "latest", "unreleased" or a release description

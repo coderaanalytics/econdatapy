@@ -52,8 +52,7 @@ Fetching dataset(s) - MINING
 Processing data set: ECONDATA-MINING-1.1.0
 
 >>> x["metadata"]
-{'agencyid': 'ECONDATA', 'id': 'MINING', 'version': '1.1.0', 'name': ['en', 'Mining'], 'provision-agreement': ['#sdmx.infomodel.registry.ProvisionAgreeme
-ntRef', {'agencyid': 'ECONDATA', 'id': 'MINING_ECONDATA_STATSSA', 'version': '1.1.0'}], 'SOURCE_DATASET': 'P2041', 'RELEASE': 'Unreleased'}
+{'description': ['en', 'This statistical release contains detailed information regarding indices of the physical volume of mining production and the total value of mineral sales according to mining divisions and mineral groups, on a monthly basis.'], 'name': ['en', 'Mining'], 'SOURCE_DATASET': 'P2041', 'id': 'MINING', 'annotations': [{'value': '46', 'type': 'number', 'id': 'series-count'}], 'dataflow': ['#sdmx.infomodel.datastructure.DataflowRef', {'agencyid': 'ECONDATA', 'id': 'MINING', 'version': '1.1.0'}], 'version': '1.1.0', 'agencyid': 'ECONDATA'}
 
 >>> y = x["data"]
 
@@ -65,15 +64,14 @@ ntRef', {'agencyid': 'ECONDATA', 'id': 'MINING_ECONDATA_STATSSA', 'version': '1.
 3    1980-04-01      105.8
 4    1980-05-01      108.7
 ..          ...        ...
-525  2023-10-01       96.0
-526  2023-11-01       99.9
-527  2023-12-01       88.5
-528  2024-01-01       80.7
-529  2024-02-01       82.9
+556  2026-05-01       93.3
+557  2026-06-01       96.4
+558  2026-07-01       92.0
+559  2026-08-01       89.7
+560  2026-09-01       91.2
 
-[530 rows x 2 columns]
+[561 rows x 2 columns]
 
 >>> y["MIN001.I.N"].metadata
-{'MNEMONIC': 'MIN001', 'FREQ': 'M', 'BASE_PER': '2019', 'series-key': 'MIN001.I.N', 'MEASURE': 'I', 'SEASONAL_ADJUST': 'N', 'UNIT_MEASURE': 'Index', 'SOU
-RCE_IDENTIFIER': 'FMP20000', 'LABEL': 'Total, gold included'}
+{'MNEMONIC': 'MIN001', 'FREQ': 'M', 'BASE_PER': '2019', 'series-key': 'MIN001.I.N', 'MEASURE': 'I', 'SEASONAL_ADJUST': 'N', 'UNIT_MEASURE': 'Index', 'SOURCE_IDENTIFIER': 'FMP20000', 'LABEL': 'Total, gold included'}
 ```
