@@ -2,6 +2,8 @@ Install `pip install -i https://test.pypi.org/simple/ econdatapy` and then run w
 
 Note: reading data from [www.econdata.co.za](https://www.econdata.co.za) requires an API key. Log in to the web application and click on the *API key* button on the top left of the page. If the *ECONDATA_APIKEY* environment variable is not set you will be prompted to paste this key into a dialogue box.
 
+If you are experiencing issues getting the code below to work, please make sure that the `econdatapy` dependencies are up to date (namely, `pandas`, `pyjwt`, and `requests`). 
+
 
 ```
 >>> from econdatapy import read
