@@ -8,6 +8,20 @@ from pytz import timezone
 
 econdata_apikey = None
 
+def _check_response(response):
+    if response.ok:
+        return
+
+    media_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    detail = response.text
+    if media_type == "application/json" or media_type.endswith("+json"):
+        try:
+            detail = str(response.json())
+        except ValueError:
+            pass  # Some gateways return non-JSON errors even with a JSON header.
+    raise requests.HTTPError(f"HTTP {response.status_code}: {detail[:500]}",
+                             response=response)
+
 def dataset(id, **params):
 
 
@@ -44,8 +58,7 @@ def dataset(id, **params):
         response = requests.get(env.url + "/" + env.path + "/datasets",
                                 params = query_params,
                                 headers = {"authorization": econdata_apikey})
-        if not response.ok:
-            raise Exception(response.json())
+        _check_response(response)
         data_message = response.json()
     data_sets = data_message[1]["data-sets"]
     database = [process_dataset(env, x, params) for x in data_sets]
@@ -93,8 +106,7 @@ def get_release(env, params, ref):
                 response = requests.get(env.url + "/" + env.path + \
                                         "/datasets/" + ref + "/release",
                                         headers = {"authorization": econdata_apikey})
-                if not response.ok:
-                    raise Exception(response.json())
+                _check_response(response)
                 data_message = response.json()
                 if not len(data_message["releases"]) == 0:
                     index = [(lambda y: y["description"] == candidate_release)(x)
@@ -113,10 +125,8 @@ def get_data(env, ref, params, **kwargs):
         response = requests.get(env.url + "/" + env.path + "/datasets/" + ref,
                                 params = params,
                                 headers = {"authorization": econdata_apikey})
-        if response.ok:
-            print("Processing data set: " + ref + "\n")
-        else:
-            raise Exception(response.json())
+        _check_response(response)
+        print("Processing data set: " + ref + "\n")
         links = response.links
         data_message = response.json()
         data_set = data_message[1]["data-sets"][0][1]
@@ -129,10 +139,8 @@ def get_data(env, ref, params, **kwargs):
         response = requests.get(env.url + "/" + kwargs["links"]["next"]["url"],
                                 params = params,
                                 headers = {"authorization": econdata_apikey})
-        if response.ok:
-            print("Processing data set: " + ref + "\n")
-        else:
-            raise Exception(response.json())
+        _check_response(response)
+        print("Processing data set: " + ref + "\n")
         links = response.links
         data_message = response.json()
         data_set = kwargs["data_set"]
